@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 const expenseSchema = new mongoose.Schema(
   {
-    roomCode: { type: String, required: true, index: true }, // e.g., P302-AOSEN
+    roomCode: { type: String, required: true, index: true },
     title: { type: String, required: true },
     category: {
       type: String,
@@ -10,10 +10,13 @@ const expenseSchema = new mongoose.Schema(
       default: 'dien',
     },
     totalAmount: { type: Number, required: true },
+    meterOld: { type: Number, default: null },
+    meterNew: { type: Number, default: null },
+    unitPrice: { type: Number, default: null },
     paidBy: { type: String, required: true },
     participants: [{ type: String, required: true }],
-    settledBy: [{ type: String }], // names of participants who already paid their share
-    month: { type: String, default: 'Tháng hiện tại' },
+    settledBy: [{ type: String }],
+    month: { type: String, default: '12/2026' },
   },
   { timestamps: true }
 );

@@ -8,19 +8,48 @@ const reviewSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now },
 });
 
+const bookingSchema = new mongoose.Schema({
+  name: { type: String, required: true },
+  phone: { type: String, required: true },
+  date: { type: String, required: true },
+  note: { type: String, default: '' },
+  createdAt: { type: Date, default: Date.now },
+});
+
+const utilityCostsSchema = new mongoose.Schema(
+  {
+    electricPerKwh: { type: Number, default: 3800 },
+    waterFee: { type: Number, default: 100000 },
+    internetFee: { type: Number, default: 100000 },
+    parkingFee: { type: Number, default: 0 },
+  },
+  { _id: false }
+);
+
 const roomSchema = new mongoose.Schema(
   {
     title: { type: String, required: true },
     type: { type: String, enum: ['phong_tro', 'o_ghep'], default: 'phong_tro' },
-    area: { type: String, required: true }, // e.g., Ao Sen, Mộ Lao, Văn Quán, Chiến Thắng, Nguyễn Trãi
+    area: { type: String, required: true },
     address: { type: String, required: true },
-    price: { type: Number, required: true }, // VND per month
+    price: { type: Number, required: true },
+    distanceMeters: { type: Number, default: 500 },
     distanceToPTIT: { type: String, default: '500m' },
-    utilities: { type: String, default: 'Điện 3.5k/số, Nước 25k/khối, Wifi 100k' },
+    utilityCosts: { type: utilityCostsSchema, default: () => ({}) },
+    utilities: { type: String, default: '' },
+    amenities: [{ type: String }],
     description: { type: String, default: '' },
     contactName: { type: String, required: true },
     contactZalo: { type: String, required: true },
-    verifiedByPTIT: { type: Boolean, default: true },
+    verificationLevel: {
+      type: String,
+      enum: ['student_verified', 'landlord_verified', 'unverified'],
+      default: 'unverified',
+    },
+    verifiedByPTIT: { type: Boolean, default: false },
+    status: { type: String, enum: ['available', 'rented'], default: 'available' },
+    reportsCount: { type: Number, default: 0 },
+    bookings: [bookingSchema],
     reviews: [reviewSchema],
   },
   { timestamps: true }

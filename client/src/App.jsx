@@ -165,8 +165,8 @@ export default function App() {
             }}
             className="flex items-center gap-2.5 text-left cursor-pointer hover:opacity-90 transition-opacity shrink-0"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-700 text-white shadow-xs">
-              <GraduationCap className="h-5 w-5" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white p-1 border border-zinc-200 dark:border-zinc-700 shadow-xs">
+              <img src="/ptit-logo.png" alt="Logo PTIT" className="h-full w-full object-contain" />
             </div>
             <div>
               <h1 className="text-base font-extrabold tracking-tight text-zinc-900 dark:text-white leading-none">
